@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/OptimaFlow.Telemetry.Shared/OptimaFlow.Telemetry.Shared.csproj" />
+  <Project Path="src/OptimaFlow.Telemetry.Api/OptimaFlow.Telemetry.Api.csproj" />
+  <Project Path="src/OptimaFlow.Telemetry.Worker/OptimaFlow.Telemetry.Worker.csproj" />
+</Solution>
