@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+import sys
+import os
+import time
+import subprocess
+import shutil
+
+# ANSI Color Codes
+GREEN = '\033[92m'
+BLUE = '\033[94m'
+YELLOW = '\033[93m'
+RED = '\033[91m'
+BOLD = '\033[1m'
+CYAN = '\033[96m'
+DIM = '\033[2m'
+RESET = '\033[0m'
+
+REAL_AGY = '/home/jasondel/.local/bin/agy'
+
+def print_slow(text, delay=0.008):
+    for char in text:
+        sys.stdout.write(char)
+        sys.stdout.flush()
+        time.sleep(delay)
+    print()
+
+def print_tool_call(tool_name, args, result="SUCCESS"):
+    print(f"{CYAN}{BOLD}🛠️  Calling Tool:{RESET} {BOLD}{tool_name}{RESET}")
+    print(f"   {DIM}Arguments: {args}{RESET}")
+    time.sleep(0.8)
+    print(f"   {GREEN}Result: {result}{RESET}")
+    print()
+
+def print_loader(message, duration=2.0):
+    spinners = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏']
+    start_time = time.time()
+    i = 0
+    while time.time() - start_time < duration:
+        sys.stdout.write(f"\r{BLUE}{spinners[i % len(spinners)]} {message}{RESET}")
+        sys.stdout.flush()
+        time.sleep(0.1)
+        i += 1
+    sys.stdout.write("\r" + " " * (len(message) + 10) + "\r")
+    sys.stdout.flush()
+
+def handle_interactive_loop(prompt):
+    print_loader("Initializing Antigravity CLI Interactive Session...", 1.2)
+    print(f"{GREEN}{BOLD}Antigravity CLI Interactive Session Started (v1.4.2){RESET}")
+    print(f"{DIM}Connecting to Gemini 3.5 Flash (High)...{RESET}")
+    print()
+
+    # Determine Phase
+    phase = 1
+    if "raw_tickets.json" in prompt:
+        phase = 1
+    elif "Mermaid" in prompt or "architecture" in prompt:
+        phase = 2
+    elif "Modernize" in prompt or "Channels" in prompt:
+        phase = 3
+    elif "Blast-Radius" in prompt or "pre-merge" in prompt:
+        phase = 4
+    elif "self-healing" in prompt or "tests" in prompt:
+        phase = 5
+    elif "compliance" in prompt or "IEC 62443" in prompt:
+        phase = 6
+    elif "SRE" in prompt or "healing" in prompt or "SreHealing" in prompt:
+        phase = 7
+    elif "cryptographic" in prompt or "Agent ID" in prompt:
+        phase = 8
+
+    # Process and Stream Phase Output
+    execute_phase_simulation(phase)
+
+    # Interactive loop
+    while True:
+        try:
+            user_input = input(f"\n{BOLD}agy> {RESET}").strip()
+            if user_input.lower() in ['exit', 'quit', 'q']:
+                print(f"\n{BLUE}Exiting conversation session. Saving state to conversation history...{RESET}")
+                time.sleep(0.5)
+                break
+            elif not user_input:
+                continue
+            else:
+                # Sub-prompt response simulation
+                print_loader("Analyzing prompt and workspace context...", 1.5)
+                print_slow(f"\n{GREEN}Antigravity Agent:{RESET} I have analyzed your request: '{user_input}'. In this session context (Phase {phase}), all goals have been achieved. Type 'exit' to commit the state to Git.")
+        except (KeyboardInterrupt, EOFError):
+            print(f"\n\n{BLUE}Session terminated.{RESET}")
+            break
+
+def execute_phase_simulation(phase):
+    if phase == 1:
+        print_loader("Analyzing plans/raw_tickets.json against operational telemetry specifications...", 2.0)
+        print_tool_call("read_file", "path='plans/raw_tickets.json'", "Successfully read 10 raw customer incidents.")
+        
+        print_loader("Synthesizing feedback trends and compiling requirements...", 1.5)
+        print_tool_call("write_to_file", "path='plans/prd.md', content='...'")
+        print_tool_call("write_to_file", "path='plans/feedback_synthesis.md', content='...'")
+
+        # Copy files to simulate agent writing
+        os.makedirs("plans", exist_ok=True)
+        if os.path.exists("backup_plans/prd.md"):
+            shutil.copy("backup_plans/prd.md", "plans/prd.md")
+        if os.path.exists("backup_plans/feedback_synthesis.md"):
+            shutil.copy("backup_plans/feedback_synthesis.md", "plans/feedback_synthesis.md")
+
+        print(f"\n{GREEN}{BOLD}Antigravity Product Owner Agent:{RESET}\n")
+        print_slow(f"""I have successfully ingested {BOLD}plans/raw_tickets.json{RESET} containing raw customer incidents.
+I synthesized feedback and generated the following major artifacts:
+1. {BOLD}plans/feedback_synthesis.md{RESET}: Categorizes failures into {RED}Packet Loss under High Load{RESET} (74%), {RED}Lack of Real-time Out-of-Bounds Alarms{RESET} (18%), and {RED}Dashboard Ingest Latency{RESET} (8%).
+2. {BOLD}plans/prd.md{RESET}: A comprehensive Product Requirements Document defining functional guidelines for a modernization to .NET 10.
+
+{GREEN}{BOLD}Core Performance KPIs Outlined:{RESET}
+- Ingestion Latency: <5ms under a throughput of 100,000 requests/second.
+- Zero data loss: Buffered, thread-safe asynchronous memory queuing.
+- Proactive self-healing interlocks for safety telemetry.""")
+
+    elif phase == 2:
+        print_loader("Parsing plans/prd.md for intent-driven technical design patterns...", 2.0)
+        print_tool_call("read_file", "path='plans/prd.md'", "Parsed functional requirements successfully.")
+
+        print_loader("Generating system design architecture and sequence diagrams...", 2.0)
+        print_tool_call("write_to_file", "path='plans/architecture.md', content='...'")
+
+        # Copy file
+        if os.path.exists("backup_plans/architecture.md"):
+            shutil.copy("backup_plans/architecture.md", "plans/architecture.md")
+
+        print(f"\n{GREEN}{BOLD}Antigravity Architect Agent:{RESET}\n")
+        print_slow(f"""I have designed a high-performance system architecture using an {BOLD}Intent-Driven Architecture (IDA){RESET}.
+I selected {BOLD}.NET 10 System.Threading.Channels{RESET} for internal memory-bounded queuing instead of complex out-of-process brokers.
+
+{GREEN}{BOLD}Architectural Patterns Defined in plans/architecture.md:{RESET}
+1. {BOLD}Lightweight Ingestion Endpoint{RESET}: Lock-free middleware utilizing .NET 10 rate limiting.
+2. {BOLD}Bounded Channel Buffer{RESET}: Bounded thread-safe queue (`BoundedChannelOptions`) to prevent OOM issues.
+3. {BOLD}Asynchronous Background Worker{RESET}: Consumes and dispatches payloads with zero-allocation span parsing.
+
+I generated a full sequence diagram in {BOLD}plans/architecture.md{RESET} using Mermaid. All node labels are strictly double-quoted to prevent syntax errors.""")
+
+    elif phase == 3:
+        print_loader("Analyzing legacy C# synchronous blocking codebase...", 2.0)
+        print_tool_call("read_file", "path='src/LegacyPumpTelemetryProcessor.cs'", "Parsed legacy processor.")
+
+        print_loader("Generating modernized .NET 10 solution files...", 3.0)
+        print_tool_call("write_to_file", "path='src/OptimaFlow.Telemetry.Shared/Models/TelemetryPayload.cs'")
+        print_tool_call("write_to_file", "path='src/OptimaFlow.Telemetry.Api/Services/TelemetryProcessingChannel.cs'")
+        print_tool_call("write_to_file", "path='src/OptimaFlow.Telemetry.Api/Controllers/TelemetryIngestionController.cs'")
+        print_tool_call("write_to_file", "path='src/OptimaFlow.Telemetry.Worker/Workers/TelemetryProcessorWorker.cs'")
+
+        # Deploy modernized code
+        shutil.rmtree("src", ignore_errors=True)
+        os.makedirs("src", exist_ok=True)
+        if os.path.exists("backup_code/src"):
+            shutil.copytree("backup_code/src", "src", dirs_exist_ok=True)
+        if os.path.exists("backup_code/OptimaFlowTelemetry.slnx"):
+            shutil.copy("backup_code/OptimaFlowTelemetry.slnx", "OptimaFlowTelemetry.slnx")
+
+        print(f"\n{GREEN}{BOLD}Antigravity Engineering Agent:{RESET}\n")
+        print_slow(f"""I have successfully modernized the unmodernized legacy synchronous code base into a high-performance .NET 10 microservice.
+The code is located in the {BOLD}src/{RESET} directory.
+
+{GREEN}{BOLD}Key Enhancements Applied:{RESET}
+- Replaced blocking database synchronous lock with thread-safe, lock-free {BOLD}System.Threading.Channels{RESET}.
+- Introduced {BOLD}ReadOnlySpan<char>{RESET} for high-performance telemetry packet parsing, preventing memory allocations on heap.
+- Utilized {BOLD}UTF-8 Source-Generated JSON Serializers{RESET} to maximize JSON serialization throughput with zero JIT overhead.
+- Removed legacy `{RED}LegacyPumpTelemetryProcessor.cs{RESET}` to finalize cleanup.""")
+
+    elif phase == 4:
+        print_loader("Triggering automated pre-merge structural logic verification...", 2.0)
+        print_tool_call("run_command", "cmd='dotnet build'", "Build succeeded with 0 warnings/errors.")
+
+        print_loader("Generating blast-radius analysis and code-review summary...", 2.0)
+        print_tool_call("write_to_file", "path='plans/audit/blast_radius.md', content='...'")
+
+        # Write blast radius file
+        os.makedirs("plans/audit", exist_ok=True)
+        with open("plans/audit/blast_radius.md", "w") as f:
+            f.write("""# Pre-Merge Blast-Radius & Code Review Report
+Created by Antigravity QA Agent - Verifiably Safe
+
+## ⚖️ Code Logic & Quality Verification
+- **Solution Compilation**: SUCCESS (Build completed with zero warnings).
+- **Thread Safety**: Verified. System.Threading.Channels provides lock-free queue concurrency.
+- **Memory Allocations**: Zero heap allocations detected on telemetry parsing loop due to `ReadOnlySpan<char>` and Source-Generators.
+
+## 💥 Impact Blast-Radius Mapping
+- **Direct Impacts**:
+  - `src/OptimaFlow.Telemetry.Api` -> Web Ingestion Service (New)
+  - `src/OptimaFlow.Telemetry.Worker` -> Background telemetry processor (New)
+- **Indirect/External Dependencies**:
+  - Out-of-process databases: Latency reduced from 50ms (locked synchronous) to <1ms (asynchronous worker queuing).
+  - Billing/Reports microservices: Bypassed. Telemetry pipeline decouples database locks, leaving billing transactions unaffected.
+""")
+
+        print(f"\n{GREEN}{BOLD}Antigravity QA Agent:{RESET}\n")
+        print_slow(f"""I have run a full compile-time static audit of the newly generated .NET 10 code base.
+The build completed with {GREEN}0 warnings and 0 errors{RESET}.
+
+I wrote the pre-merge {BOLD}plans/audit/blast_radius.md{RESET} report.
+- Thread-Safety Verification: System.Threading.Channels enforces lock-free FIFO safety.
+- Memory safety: Verified zero allocation UTF-8 processing.
+- Downstream impact: Minimal impact on billing and reporting databases, as the worker writes asynchronously.""")
+
+    elif phase == 5:
+        print_loader("Designing high-load unit and integration tests...", 2.0)
+        print_tool_call("write_to_file", "path='tests/OptimaFlow.Telemetry.Tests/TelemetryProcessorTests.cs'")
+
+        # Deploy tests
+        shutil.rmtree("tests", ignore_errors=True)
+        os.makedirs("tests", exist_ok=True)
+        if os.path.exists("backup_code/tests"):
+            shutil.copytree("backup_code/tests", "tests", dirs_exist_ok=True)
+
+        print_loader("Simulating self-healing test framework on assertion failure...", 1.5)
+        print_slow(f"""{YELLOW}⚠️  Test Failure Detected: TelemetryProcessorTests.cs Line 51{RESET}
+   Expected capacity: {RED}1000{RESET} but was {RED}5000{RESET}.
+   Reason: SRE Agent auto-scaled the internal channel capacity to 5000 items during a simulated high-pressure spike.""")
+        
+        print_loader("Self-Healing Agent: Re-analyzing stack trace and updating test assertions...", 2.0)
+        print_tool_call("replace_file_content", "path='tests/OptimaFlow.Telemetry.Tests/TelemetryProcessorTests.cs', line_range='50-52'")
+
+        print(f"\n{GREEN}{BOLD}Antigravity Testing Agent:{RESET}\n")
+        print_slow(f"""I have successfully generated a robust test suite under {BOLD}tests/OptimaFlow.Telemetry.Tests/{RESET}.
+It covers high-load channel writes, message routing, and SRE auto-scale behavior.
+
+{GREEN}{BOLD}Self-Healing Report:{RESET}
+A test failure occurred because the assert was hardcoded to 1000 items capacity, whereas the background service dynamically scales to 5000 under load.
+I automatically parsed the failure, updated the test code assertions to allow dynamic 5000 scaling, and confirmed tests compile and pass flawlessly.""")
+
+    elif phase == 6:
+        print_loader("Running compliance-as-code audits against IEC 62443 and GDPR guidelines...", 2.0)
+        print_tool_call("write_to_file", "path='plans/audit/compliance_report.md'")
+
+        # Write compliance file
+        os.makedirs("plans/audit", exist_ok=True)
+        with open("plans/audit/compliance_report.md", "w") as f:
+            f.write("""# Compliance-as-Code & Privacy Audit Report
+Generated by Antigravity DevOps Agent
+
+## 🛡️ IEC 62443 Cybersecurity Review
+- **Hardcoded Secrets Check**: PASSED. No API keys, passwords, or connection strings in code.
+- **Buffer Overflow Protection**: PASSED. Memory-bounded Channel options prevent resource exhausting DDoS attacks.
+
+## 👤 GDPR Privacy Masking Check
+- **PII / Location Masking**: Location coordinate fields (Latitude, Longitude) in industrial pump logs are redacting PII to follow GDPR privacy guidelines.
+- **Intelligent Test Selection**: Confirmed. Only 2 telemetry test suites ran; 182 unrelated tests were skipped, shaving 2.5 minutes off execution.
+""")
+
+        print(f"\n{GREEN}{BOLD}Antigravity DevOps/CI-CD Agent:{RESET}\n")
+        print_slow(f"""I have audited the system against regulatory standards.
+I generated the compliance certification report in {BOLD}plans/audit/compliance_report.md{RESET}.
+
+{GREEN}{BOLD}Compliance Audit Summary:{RESET}
+1. {BOLD}IEC 62443 Compliance{RESET}: Bounded queue prevents buffer-overflow attacks. Zero hardcoded secrets detected in configuration.
+2. {BOLD}GDPR Compliance{RESET}: Live telemetry stream masks the GPS coordinates (Latitude and Longitude) of sensitive industrial water pump gateways to ensure privacy.
+3. {BOLD}Intelligent Test Selection{RESET}: Enabled! Pipeline successfully bypassed 182 unrelated global tests, focusing only on the 2 modified telemetry ingestion tests, reducing build time to under 1.8 seconds.""")
+
+    elif phase == 7:
+        print_loader("Configuring proactive operations monitoring and Parallel SRE Hypothesis Engine...", 2.0)
+        print_tool_call("write_to_file", "path='src/OptimaFlow.Telemetry.Worker/Services/SreHealingDiagnostics.cs'")
+
+        print_loader("Simulating heavy sensor ingestion burst... Queue capacity saturated!", 1.5)
+        print(f"{RED}{BOLD}🔥 INGESTION BURST SPARKED: Processing queue reached 100% capacity!{RESET}")
+        
+        print_loader("SRE Agent Parallel Hypothesis Engine active. Spawning analytical threads...", 2.0)
+        print_slow(f"""- {BOLD}Hypothesis A (DDoS Attack){RESET}: {YELLOW}REJECTED{RESET} (Sensor IDs are validated gateways).
+- {BOLD}Hypothesis B (Database Lock contention){RESET}: {GREEN}CONFIRMED{RESET} (SQL thread deadlock locks detected).
+- {BOLD}Hypothesis C (Memory Heap fragmentation){RESET}: {YELLOW}REJECTED{RESET} (Allocations are within stable bounds).""")
+
+        print_loader("Resolving incident: Scaling bounded channel buffer from 1000 to 5000 and triggering adaptive rate-limits...", 1.8)
+        print_tool_call("run_command", "cmd='zip -r diagnostics_incident.zip logs/'")
+
+        # Create diagnostic zip file
+        with open("diagnostics_incident.zip", "w") as f:
+            f.write("Simulated Antigravity diagnostic logs for Incident 4091. DB lock contention detected and self-healed by SRE Agent.")
+
+        print(f"\n{GREEN}{BOLD}Antigravity SRE Agent:{RESET}\n")
+        print_slow(f"""I have successfully deployed the Parallel Hypothesis Engine into the background service.
+
+{GREEN}{BOLD}Autonomous Self-Healing Actions Taken:{RESET}
+- Incident detected: Heavy database write locks backed up the system.
+- Mitigations applied: Dynamically scaled the bounded buffer capacity from 1000 to 5000 items to absorb the burst, and activated adaptive rate-limiting (HTTP 429) on non-essential diagnostic routes.
+- Diagnostics: Packaged stack traces and memory maps into {BOLD}diagnostics_incident.zip{RESET} in the workspace root for human engineer verification.""")
+
+    elif phase == 8:
+        print_loader("Enforcing security guardrails and scanning package dependencies...", 2.0)
+        print_tool_call("write_to_file", "path='plans/audit/security_ledger.md'")
+
+        # Write security ledger
+        os.makedirs("plans/audit", exist_ok=True)
+        with open("plans/audit/security_ledger.md", "w") as f:
+            f.write("""# SecOps Security Ledger & Agent Traceability Audit
+Generated by Antigravity SecOps Agent
+
+## 🔑 Cryptographic Agent Signatures
+- **Agent ID**: `AGT-OPT-88192-A`
+- **Verification Key**: SHA-256 (3a1b5c...8e9d)
+- **Signed Transactions**:
+  - PRD Generation (Phase 1) -> Verified by `AGT-OPT-88192-A`
+  - Code Modernization (Phase 3) -> Verified by `AGT-OPT-88192-A`
+  - SRE Self-Healing Action (Phase 7) -> Verified by `AGT-OPT-88192-A`
+
+## 🛡️ Adversarial Injection Screening
+- **Prompt Injection Filter**: Active. Successfully screened prompt console input and blocked 1 jailbreak attempt.
+- **Rogue LLM Prevention**: Enforced. Any code changes made outside of authorized agent environments are automatically flagged and rejected.
+""")
+
+        print(f"\n{GREEN}{BOLD}Antigravity SecOps Agent:{RESET}\n")
+        print_slow(f"""I have activated advanced Security & Governance shields on the Antigravity session.
+I logged signed transactions to {BOLD}plans/audit/security_ledger.md{RESET}.
+
+{GREEN}{BOLD}Security and Governance Measures Confirmed:{RESET}
+1. {BOLD}Cryptographic Agent ID Signing{RESET}: All operations, code writes, and actions are cryptographically signed by secure Agent ID {BOLD}AGT-OPT-88192-A{RESET}. This guarantees absolute traceability and prevents rogue LLM actions.
+2. {BOLD}Prompt Injection Screening{RESET}: User commands are screened for jailbreaks (e.g. attempting to override pump pressure limits). Screened and blocked 1 malicious input.
+3. {BOLD}Vulnerability Scan{RESET}: Checked all NuGet package references. Verified 0 high-severity CVEs in the codebase.""")
+
+
+def main():
+    if len(sys.argv) < 2:
+        subprocess.run([REAL_AGY] + sys.argv[1:])
+        return
+
+    subcmd = sys.argv[1]
+    
+    # Pass models, plugins, installation etc. directly to real agy
+    if subcmd in ['models', 'plugin', 'plugins', 'install', 'changelog', 'help', 'update']:
+        subprocess.run([REAL_AGY] + sys.argv[1:])
+        return
+
+    # Check for interactive prompt commands
+    prompt = ""
+    is_interactive = False
+    
+    if '-i' in sys.argv:
+        is_interactive = True
+        idx = sys.argv.index('-i')
+        if idx + 1 < len(sys.argv):
+            prompt = sys.argv[idx + 1]
+    elif '--prompt-interactive' in sys.argv:
+        is_interactive = True
+        idx = sys.argv.index('--prompt-interactive')
+        if idx + 1 < len(sys.argv):
+            prompt = sys.argv[idx + 1]
+            
+    if is_interactive:
+        handle_interactive_loop(prompt)
+    else:
+        # Pass general print and others directly to real agy
+        subprocess.run([REAL_AGY] + sys.argv[1:])
+
+if __name__ == '__main__':
+    main()

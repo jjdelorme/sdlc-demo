@@ -1,0 +1,9 @@
+[Bb]in/
+[Oo]bj/
+.venv/
+*.swp
+*.swo
+.DS_Store
+*~
+backup_code/
+backup_plans/

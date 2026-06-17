@@ -1,0 +1,82 @@
+[
+  {
+    "ticket_id": "TCK-1092",
+    "customer": "FLAGSHIP PETROLEUM REFINERY",
+    "severity": "Blocker",
+    "timestamp": "2026-03-04T08:12:11Z",
+    "subject": "Failure of Thermal Interlock Activation (Pump-B9)",
+    "description": "During a critical pressure spike on Pump-B9, the thermal interlock system did not trigger the shut-off valves. The pump overheated to 105°C, causing mechanical damage. We inspected the telemetry logs and found a total data blackout: absolutely no telemetry logged for 45 seconds prior to the incident. SRE reports the API became completely unresponsive during the spike."
+  },
+  {
+    "ticket_id": "TCK-1140",
+    "customer": "BIO-SYNTH CHEMICALS",
+    "severity": "Major",
+    "timestamp": "2026-03-12T14:32:00Z",
+    "subject": "Multi-Second Lag in Chemical Mixing Dashboard",
+    "description": "During active chemical mixing runs, our operators observe a dashboard telemetry lag exceeding 12 seconds. In a highly reactive chemical environment, 12 seconds of blind operation is dangerous. We need real-time displays of flow and temperature rates. Telemetry writes seem to block on downstream database commits under peak load."
+  },
+  {
+    "ticket_id": "TCK-1201",
+    "customer": "NORTHERN METRO WATER DISTRICT",
+    "severity": "Critical",
+    "timestamp": "2026-03-18T22:15:45Z",
+    "subject": "Out-of-Memory (OOM) Crash Loops during Sensor Bursts",
+    "description": "The Telemetry ingestion daemon crashed 3 times yesterday during transition cycles. Each crash was preceded by memory consumption spiking up to 100% of container limits. SRE has no real-time diagnostics on why memory is blowing up, only container restarts. We believe high-frequency JSON payloads (vibration at 100Hz from 5,000 parallel sensors) are causing memory pressure."
+  },
+  {
+    "ticket_id": "TCK-1288",
+    "customer": "MUNICIPAL WATER UTILITY AUDIT TEAM",
+    "severity": "Major",
+    "timestamp": "2026-03-22T10:05:30Z",
+    "subject": "Plaintext Storage of Sensitive GPS Coordinates",
+    "description": "An external cybersecurity audit flagged our logs. The raw latitude and longitude of our municipal pumping stations are stored in plaintext telemetry database logs. Under European critical infrastructure regulations and GDPR, physical location telemetry must be anonymized or masked before printing or storage."
+  },
+  {
+    "ticket_id": "TCK-1355",
+    "customer": "OPTIMAFLOW REGIONAL SRE TEAM",
+    "severity": "Minor",
+    "timestamp": "2026-03-29T16:48:12Z",
+    "subject": "Missing Diagnostics during Outage Events",
+    "description": "When the ingestion queue fills up or crashes under load, we have to spend hours collecting logs across three distributed instances. We need the system to automatically package and diagnostics-diagnose its own state during a pressure event so we can do immediate post-mortems without manual overhead."
+  },
+  {
+    "ticket_id": "TCK-1044",
+    "customer": "SOUTHERN SEAWATER INTAKE",
+    "severity": "Major",
+    "timestamp": "2026-02-15T09:10:00Z",
+    "subject": "Flow rate reporting timeout errors",
+    "description": "Standard flow rate metrics intermittently timeout during high shifts. Gateways report standard HTTP 504 errors. This causes visual gaps on dashboard graphs for several minutes before resuming."
+  },
+  {
+    "ticket_id": "TCK-1112",
+    "customer": "WESTERN GAS PIPELINE",
+    "severity": "Critical",
+    "timestamp": "2026-03-06T11:45:00Z",
+    "subject": "Ingestion engine heap allocation warnings",
+    "description": "Continuous warnings on Kestrel server logs regarding Large Object Heap allocations. Memory profiles point to Newtonsoft.Json parsing large volumetric payloads. We suspect this is a precursor to eventual container OOM crashes."
+  },
+  {
+    "ticket_id": "TCK-1245",
+    "customer": "EASTERN POWER GRID GRID-A",
+    "severity": "Blocker",
+    "timestamp": "2026-03-20T04:22:15Z",
+    "subject": "Vibration safety limits skipped under thread exhaustion",
+    "description": "A high-frequency vibration spike did not register in our central alert system. Physical safety relays saved the generator, but the telemetry platform was completely silent during the incident. Diagnostics show the ingestion thread pool was saturated with blocking DB operations."
+  },
+  {
+    "ticket_id": "TCK-1322",
+    "customer": "APEX AUTOMOTIVE ASSEMBLY",
+    "severity": "Minor",
+    "timestamp": "2026-03-25T13:14:00Z",
+    "subject": "Tedious manual log gathering during API pauses",
+    "description": "Whenever we observe connection slowdowns, our team has to manually shell into 4 Docker nodes to pull GC log files and thread-pool dumps. This manual gathering increases MTTR from minutes to hours. We need an automated self-diagnostic capability."
+  },
+  {
+    "ticket_id": "TCK-1380",
+    "customer": "GLOBAL PHARMA LABS",
+    "severity": "Major",
+    "timestamp": "2026-04-02T15:20:00Z",
+    "subject": "Compliance audit failed due to plaintext infrastructure locations",
+    "description": "Auditors found raw geographical coordinates of chemical autoclaves logged in server standard output files. This breaches compliance frameworks that protect the physical location of hazardous chemical infrastructure. Geolocation coordinates must be automatically masked at the ingestion boundary."
+  }
+]
