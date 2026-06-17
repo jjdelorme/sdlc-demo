@@ -4,7 +4,7 @@
 - [x] Phase 1: Support Ticket Synthesis & PRD Generation
 
 ## 📐 Design & Architecture
-- [ ] Phase 2: Intent-Driven Architecture & Mermaid Diagrams
+- [x] Phase 2: Intent-Driven Architecture & Mermaid Diagrams
 
 ## 💻 Development & Coding
 - [ ] Phase 3: Modernize API to .NET 10 Channels & Span Ingestion
